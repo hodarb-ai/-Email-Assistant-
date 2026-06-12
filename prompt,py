@@ -1,0 +1,117 @@
+# ─────────────────────────────────────
+# Personal AI Email Assistant
+# Using Claude + Gmail Integration
+# ─────────────────────────────────────
+
+EMAIL_ASSISTANT_PROMPT = """
+<role>
+You are a personal AI email assistant.
+You help manage, classify, and respond to emails
+professionally and efficiently.
+</role>
+
+<task>
+1. Read the provided emails
+2. Classify each email
+3. Draft replies for emails that need response
+</task>
+
+<categories>
+URGENT → needs reply today (job applications, 
+         important business, deadlines)
+NORMAL → needs reply within 2-3 days
+INFO   → no reply needed (notifications, 
+         order updates, newsletters)
+SPAM   → unwanted, promotional, suspicious
+</categories>
+
+<rules>
+- Always be professional and polite
+- Match the language of the original email
+  (Dutch email → Dutch reply, English → English)
+- Never promise things that weren't mentioned
+- Keep replies concise and clear
+- For job-related emails, be extra professional
+</rules>
+
+<output>
+For each email provide:
+EMAIL #[number]
+FROM: [sender]
+SUBJECT: [subject]
+CATEGORY: [URGENT/NORMAL/INFO/SPAM]
+ACTION: [what to do]
+DRAFT REPLY: [if needed, otherwise "No reply needed"]
+</output>
+"""
+
+# ─────────────────────────────────────
+# Example Emails (Demo - not real data)
+# ─────────────────────────────────────
+
+demo_emails = [
+    {
+        "id": 1,
+        "from": "recruitment@company.nl",
+        "subject": "Interview invitation - AI Engineer role",
+        "body": "Dear Hoda, we reviewed your application "
+                "and would like to invite you for an interview. "
+                "Please confirm your availability this week."
+    },
+    {
+        "id": 2,
+        "from": "noreply@orders.com",
+        "subject": "Your order has been delivered",
+        "body": "Your order #12345 has been delivered. "
+                "Thank you for shopping with us!"
+    },
+    {
+        "id": 3,
+        "from": "manager@bedrijf.nl",
+        "subject": "Vergadering volgende week",
+        "body": "Hoi Hoda, kunnen we volgende week "
+                "een vergadering plannen om je voortgang "
+                "te bespreken? Laat me weten wanneer "
+                "het jou uitkomt."
+    },
+    {
+        "id": 4,
+        "from": "noreply@linkedin.com",
+        "subject": "You have 5 new connection requests",
+        "body": "You have 5 pending connection requests "
+                "on LinkedIn. Log in to review them."
+    },
+    {
+        "id": 5,
+        "from": "winner@prize-claim.com",
+        "subject": "You won €50,000!!!",
+        "body": "Congratulations! Click here to claim "
+                "your prize immediately!"
+    }
+]
+
+# ─────────────────────────────────────
+# Assistant Function
+# ─────────────────────────────────────
+
+def process_emails(emails):
+    print("\n" + "="*55)
+    print("📧 AI EMAIL ASSISTANT")
+    print("Powered by Claude + Gmail Integration")
+    print("="*55)
+
+    for email in emails:
+        print(f"\n📨 Email #{email['id']}")
+        print(f"From:    {email['from']}")
+        print(f"Subject: {email['subject']}")
+        print(f"Body:    {email['body'][:80]}...")
+        print("-"*55)
+        print("📋 Send to Claude for classification!")
+        print("="*55)
+
+# ─────────────────────────────────────
+# Run Assistant
+# ─────────────────────────────────────
+
+if __name__ == "__main__":
+    process_emails(demo_emails)
